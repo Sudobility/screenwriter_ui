@@ -25,10 +25,19 @@ export interface LocalizeOptions {
   [key: string]: unknown;
 }
 
-/** A translation function. Mirrors `i18next.t(key, defaultValue?, options?)` for the forms this UI uses. */
+/**
+ * A translation function. Mirrors the call forms of `i18next`/`react-i18next`'s `t` this UI uses, so a page's
+ * existing `t(...)` calls move here verbatim:
+ *  - `t(key)`
+ *  - `t(key, defaultValue)` — string fallback
+ *  - `t(key, options)` — interpolation values (and/or `defaultValue`)
+ *  - `t(key, defaultValue, options)`
+ */
 export interface Localizer {
-  /** Translate `key` to a string. `defaultValue` (or `options.defaultValue`) is the fallback. */
-  t(key: string, defaultValue?: string, options?: LocalizeOptions): string;
+  /** Translate `key`, with an interpolation/options object (optionally carrying `defaultValue`). */
+  t(key: string, options?: LocalizeOptions): string;
+  /** Translate `key`, with a string fallback and optional interpolation values. */
+  t(key: string, defaultValue: string, options?: LocalizeOptions): string;
   /**
    * Translate `key` to an array of strings (i18next `returnObjects: true`). Used for lists rendered
    * with `.map`. Implementations should return `[]` (never throw) before resources have loaded.
