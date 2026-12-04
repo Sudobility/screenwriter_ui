@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { LanguageRedirect, LanguageValidator } from "@sudobility/components";
 import { useAuth } from "@sudobility/screenwriter_ui";
@@ -9,12 +10,17 @@ import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DocsPage } from "./pages/DocsPage";
-import { EditorPage } from "./pages/EditorPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { TermsPage } from "./pages/TermsPage";
+
+// The editor is the heaviest surface by far: it pulls writing_ui's editor plus writing_core's layout engine and
+// ~10 MB of generated font tables. Code-split it behind a dynamic import so none of that is in the initial bundle —
+// marketing/dashboard visitors never download it; it loads on first navigation to a document. (The layout engine
+// itself is a further lazy chunk inside the editor, loaded by useLayout only when the Pages view mounts.)
+const EditorPage = lazy(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage })));
 
 function NotFoundPage() {
   const lang = useLang();
@@ -106,7 +112,9 @@ export function App() {
           path="d/:documentId"
           element={
             <RequireSignIn>
-              <EditorPage />
+              <Suspense fallback={<div className="h-screen w-screen" aria-busy="true" />}>
+                <EditorPage />
+              </Suspense>
             </RequireSignIn>
           }
         />
