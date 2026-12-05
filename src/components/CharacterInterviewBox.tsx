@@ -2,19 +2,13 @@ import { useState } from "react";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { AssistantRole, VoiceProfile } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { characterLines } from "@sudobility/screenwriter_lib";
+import { runCharacterInterview } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
 const HISTORY_TURNS = 8;
 
 type Msg = { role: AssistantRole; text: string };
-
-const profileText = (p: VoiceProfile | null): string | undefined => {
-  if (!p) return undefined;
-  const s = [p.summary, p.vocabulary, p.rhythm, p.tics].map(x => x?.trim()).filter(Boolean).join("\n");
-  return s ? s.slice(0, 2_000) : undefined;
-};
 
 /**
  * Interview a character: a chat role-played in their voice, grounded in their own lines (and voice profile, if one
@@ -36,9 +30,8 @@ export function CharacterInterviewBox({ host, name, aliases, profile }: {
     const history = messages.slice(-HISTORY_TURNS).map(m => ({ role: m.role, text: m.text }));
     setMessages(prev => [...prev, { role: "user", text: question }]);
     setDraft("");
-    const lines = characterLines(host, [name, ...aliases]);
-    const res = await ai.run(client => client.characterInterview({ name, question, lines, ...(profileText(profile) ? { profile: profileText(profile) } : {}), history }));
-    if (res) setMessages(prev => [...prev, { role: "assistant", text: res.result.answer }]);
+    const out = await runCharacterInterview(ai, host, name, aliases, question, profile, history);
+    if (out.status === "ok") setMessages(prev => [...prev, { role: "assistant", text: out.result.answer }]);
   };
 
   return (

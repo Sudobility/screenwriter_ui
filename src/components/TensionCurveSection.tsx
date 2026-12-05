@@ -1,32 +1,11 @@
 import { useMemo, useState } from "react";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { TensionCurveResult } from "@sudobility/screenwriter_types";
+import { runTensionCurve } from "@sudobility/screenwriter_lib";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
-
-const MAX_SCENES = 160;
-const SCENE_TEXT_MAX = 1_200;
-
-type SceneInput = { id: string; heading: string; text: string };
-
-/** Each scene as {id, heading, text} for the tension pass; body is the scene's element text (not the heading), capped. */
-function sceneInputs(host: ScriptEditorHost): SceneInput[] {
-  return host.model
-    .scenes()
-    .map(s => {
-      const parts: string[] = [];
-      for (const id of s.elementIds) {
-        if (id === s.id) continue;
-        const t = host.model.element(id)?.text.plain.trim();
-        if (t) parts.push(t);
-      }
-      return { id: String(s.id), heading: s.headingText || "", text: parts.join(" ").slice(0, SCENE_TEXT_MAX) };
-    })
-    .filter(s => s.heading || s.text)
-    .slice(0, MAX_SCENES);
-}
 
 const W = 320;
 const H = 120;
@@ -46,15 +25,14 @@ export function TensionCurveSection({ host, onJumpTo }: { host: ScriptEditorHost
 
   const run = async () => {
     setMessage(null);
-    const inputs = sceneInputs(host);
-    if (inputs.length === 0) {
+    const out = await runTensionCurve(ai, host);
+    if (out.status === "empty") {
       setMessage("Add some scenes first.");
       return;
     }
-    const res = await ai.run(client => client.tensionCurve({ scenes: inputs }));
-    if (res) {
-      setResult(res.result);
-      if (res.result.scenes.length === 0) setMessage("The AI returned no scores.");
+    if (out.status === "ok") {
+      setResult(out.result);
+      if (out.result.scenes.length === 0) setMessage("The AI returned no scores.");
     }
   };
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useScreenwriter } from "@sudobility/screenwriter_lib";
-import { LOCATION_IMAGE_TIMES, type LocationImageTime, type LocationLooksResult, type LocationTimesResult, type LocationVisualState } from "@sudobility/screenwriter_types";
+import { runGenerateLocationLooks, runGenerateLocationTimes, useScreenwriter } from "@sudobility/screenwriter_lib";
+import { LOCATION_IMAGE_TIMES, type LocationImageTime, type LocationVisualState } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 import { ImageUploadButton } from "./ImageUploadButton";
@@ -8,7 +8,6 @@ import { cropLooks } from "./CharacterSheetSection";
 
 const empty: LocationVisualState = { description: "", looksImageId: null, selectedLook: null, timeImageIds: {} };
 const button = "rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-40";
-const asAction = <T,>(result: T) => ({ result, usage: { credits: 0, promptTokens: 0, completionTokens: 0 } });
 
 export function LocationSheetSection({ documentId, locationId, locationName, value, onChange }: {
   documentId: string;
@@ -62,18 +61,18 @@ export function LocationSheetSection({ documentId, locationId, locationName, val
     const text = description.trim();
     if (text.length < 3) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generateLocationLooks(documentId, locationId, { description: text }).then(asAction<LocationLooksResult>));
-    if (result) onChange({ description: text, looksImageId: result.result.id, selectedLook: null, timeImageIds: {} });
+    const out = await runGenerateLocationLooks(ai, documentId, locationId, text);
+    if (out.status === "ok") onChange({ description: text, looksImageId: out.result.id, selectedLook: null, timeImageIds: {} });
   };
   const generateTimes = async () => {
     if (state.selectedLook === null || !tiles[state.selectedLook]) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generateLocationTimes(documentId, locationId, {
+    const out = await runGenerateLocationTimes(ai, documentId, locationId, {
       description: state.description,
       selectedLook: state.selectedLook!,
       referenceImage: tiles[state.selectedLook!]!,
-    }).then(asAction<LocationTimesResult>));
-    if (result) onChange({ ...state, timeImageIds: result.result.images });
+    });
+    if (out.status === "ok") onChange({ ...state, timeImageIds: out.result.images });
   };
 
   return <section className="space-y-3 rounded-lg border border-neutral-200 p-4" data-testid="location-sheet-section">

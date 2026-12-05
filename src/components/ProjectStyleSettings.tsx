@@ -1,20 +1,8 @@
-import { useEffect, useState } from "react";
-import { useProject } from "@sudobility/screenwriter_client";
+import { useState } from "react";
+import { useCountGeneratedImages, useProject, useUpdateProject, useVisualStyles } from "@sudobility/screenwriter_client";
 import { useScreenwriter } from "@sudobility/screenwriter_lib";
 import { useAppConfig } from "../config/app-config";
-import { useHostServices } from "../config/host-services";
 
-interface VisualStyle {
-  id: string;
-  name: string;
-  description: string;
-  sampleImageUrl: string;
-}
-interface VisualStyleGroup {
-  id: string;
-  name: string;
-  styles: VisualStyle[];
-}
 type Step = "settings" | "groups" | "styles";
 
 export function ProjectStyleSettings({
@@ -26,43 +14,22 @@ export function ProjectStyleSettings({
 }) {
   const { apiUrl } = useAppConfig();
   const apiBase = apiUrl.replace(/\/$/, "");
-  const { getAuthToken } = useHostServices();
   const sw = useScreenwriter();
   const project = useProject(projectId);
-  const [groups, setGroups] = useState<VisualStyleGroup[]>([]);
+  const stylesQuery = useVisualStyles();
+  const updateProject = useUpdateProject(projectId);
+  const countGeneratedImages = useCountGeneratedImages();
+  const groups = stylesQuery.data?.groups ?? [];
   const [step, setStep] = useState<Step>("settings");
   const [groupId, setGroupId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const loading = stylesQuery.isLoading;
+  const displayedError = error || (stylesQuery.isError ? "Could not load visual styles." : "");
   const selectedStyleId = (project.data as (typeof project.data & { visualStyleId?: string | null }) | undefined)?.visualStyleId ?? null;
   const group = groups.find((item) => item.id === groupId);
   const selectedStyle = groups.flatMap((item) => item.styles).find((item) => item.id === selectedStyleId);
   const canEdit = ["owner", "manager"].includes(project.data?.role ?? "");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true);
-    setError("");
-    void fetch(`${apiBase}/api/v1/visual-styles`, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Could not load visual styles.");
-        const body = await response.json() as {
-          success: boolean;
-          data?: { groups: VisualStyleGroup[] };
-          error?: string;
-        };
-        if (!body.success || !body.data) throw new Error(body.error ?? "Could not load visual styles.");
-        setGroups(body.data.groups);
-      })
-      .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Could not load visual styles.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, []);
 
   async function chooseStyle(styleId: string | null) {
     if (!canEdit || saving !== null) return;
@@ -70,23 +37,9 @@ export function ProjectStyleSettings({
     setSaving(styleId ?? "none");
     setError("");
     try {
-      const token = await getAuthToken();
-      const headers = { ...(token ? { Authorization: `Bearer ${token}` } : {}) };
-      const countResponse = await fetch(`${apiBase}/api/v1/projects/${encodeURIComponent(projectId)}/generated-images`, { headers });
-      const countBody = await countResponse.json() as { success: boolean; data?: { count: number }; error?: string };
-      if (!countResponse.ok || !countBody.success) throw new Error(countBody.error ?? "Could not count generated images.");
-      const count = countBody.data?.count ?? 0;
+      const { count } = await countGeneratedImages(projectId);
       if (!window.confirm(`Changing the project image style will permanently delete ${count} generated image${count === 1 ? "" : "s"} from this project, including character, location, prop, storyboard, wardrobe, makeup, vehicle, and set dressing images. Continue?`)) return;
-      const response = await fetch(`${apiBase}/api/v1/projects/${encodeURIComponent(projectId)}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          ...headers,
-        },
-        body: JSON.stringify({ visualStyleId: styleId, confirmDeleteGeneratedImages: true }),
-      });
-      const body = await response.json() as { success: boolean; error?: string };
-      if (!response.ok || !body.success) throw new Error(body.error ?? "Could not save visual style.");
+      await updateProject.mutateAsync({ visualStyleId: styleId, confirmDeleteGeneratedImages: true });
       await project.refetch();
       await sw.stores.projects.getState().load();
     } catch (cause) {
@@ -108,7 +61,7 @@ export function ProjectStyleSettings({
           {step === "settings" ? "Project settings" : step === "groups" ? "Choose Style" : group?.name ?? "Styles"}
         </h2>
       </div>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {displayedError && <p role="alert" className="text-sm text-red-700">{displayedError}</p>}
       {step === "settings" && (
         <div className="space-y-3">
           <button type="button" className="flex w-full items-center justify-between rounded-lg border border-neutral-200 bg-white p-4 text-left hover:bg-neutral-50" onClick={() => setStep("groups")}>

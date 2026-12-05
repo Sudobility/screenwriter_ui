@@ -6,7 +6,7 @@ import { useEditorSelection, type ScriptEditorHost } from "@sudobility/writing_u
 import { useModelTick } from "@sudobility/screenwriter_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { applyShotStoryboard, type StoryboardScene } from "@sudobility/screenwriter_lib";
-import { readSceneForShots, shotsForScene, cameraNote } from "@sudobility/screenwriter_lib";
+import { readSceneForShots, shotsForScene, runStoryboardFromShot } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { IconButton } from "@sudobility/screenwriter_ui";
 
@@ -40,15 +40,9 @@ export function GenerateStoryboardButton({ host, documentId, onGenerated }: {
       const ctx: StoryboardScene = { heading: read.heading || undefined, elements: read.elements };
       const trimmed = instructions.trim() || undefined;
       for (const shot of shots) {
-        const res = await ai.run(client =>
-          client.storyboardFromShot({
-            shot: { label: shot.label || undefined, description: shot.description || shot.label || "the shot", camera: cameraNote(shot.camera) || undefined },
-            scene: { heading: ctx.heading, elements: ctx.elements },
-            ...(trimmed ? { instructions: trimmed } : {}),
-          }),
-        );
-        if (!res) return; // consent needed or an error surfaced by AiNotices
-        await applyShotStoryboard(sw, host, documentId, shot.id, shot.label || `Shot ${shot.number}`, res.result, ctx, trimmed);
+        const out = await runStoryboardFromShot(ai, shot, ctx, trimmed);
+        if (out.status !== "ok") return; // consent needed or an error surfaced by AiNotices
+        await applyShotStoryboard(sw, host, documentId, shot.id, shot.label || `Shot ${shot.number}`, out.result, ctx, trimmed);
       }
       setOpen(false);
       setInstructions("");

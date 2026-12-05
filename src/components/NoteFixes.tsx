@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { AiNote, NoteFixSuggestion } from "@sudobility/screenwriter_types";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { applyFix, fixEdits, noteFixContext, type NoteFixContext } from "@sudobility/screenwriter_lib";
+import { applyFix, fixEdits, noteFixContext, runSuggestNoteFix, type NoteFixContext } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { FixFormattingButton } from "./FixFormattingButton";
 import { WordDiff } from "./WordDiff";
@@ -38,10 +38,10 @@ export function NoteFixes({ host, note, sceneId, onJumpTo, onApplied }: { host: 
       return;
     }
     setCtx(next);
-    const res = await ai.run(client => client.suggestNoteFix(next.request));
-    if (!res) return;
-    setFixes(res.result.suggestions);
-    if (res.result.suggestions.length === 0) setMessage("The AI found no way to fix this by changing lines of this scene. It may need a change in the story or in another scene.");
+    const out = await runSuggestNoteFix(ai, next.request);
+    if (out.status !== "ok") return;
+    setFixes(out.result);
+    if (out.result.length === 0) setMessage("The AI found no way to fix this by changing lines of this scene. It may need a change in the story or in another scene.");
   };
 
   const accept = (fix: NoteFixSuggestion) => {

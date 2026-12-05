@@ -41,7 +41,7 @@ import {
   ManageCreditCouponsPage,
   RedeemCreditCouponPage,
 } from "@sudobility/consumables_pages";
-import { useScreenwriter } from "@sudobility/screenwriter_lib";
+import { useScreenwriter, useSelectedEntity } from "@sudobility/screenwriter_lib";
 import { useAppConfig } from "../config/app-config";
 import { ProjectList, ProjectView } from "./DashboardPage";
 import { KeysPage } from "./KeysPage";
@@ -53,9 +53,6 @@ import { useSetPageConfig } from "../hooks/usePageConfig";
 import { useLang } from "@sudobility/screenwriter_ui";
 import { useHostServices } from "../config/host-services";
 
-// Saved locally so the app and project store keep using the same workspace across navigation/reloads.
-const WORKSPACE_KEY = "screenwriter.selectedEntityId";
-const LEGACY_WORKSPACE_KEY = "screenwriter.selectedWorkspaceId";
 type Section =
   | "projects"
   | "entities"
@@ -87,11 +84,9 @@ export function UserDashboardPage({ projectId }: { projectId?: string }) {
   const entities = workspaceQuery.data?.data ?? [];
   const screenwriter = useScreenwriter();
   const qc = useQueryClient();
-  const [entityId, setEntityId] = useState(() =>
-    !showEntities || typeof localStorage === "undefined"
-      ? ""
-      : (localStorage.getItem(WORKSPACE_KEY) ?? localStorage.getItem(LEGACY_WORKSPACE_KEY) ?? ""),
-  );
+  // Selected entity lives in the lib store (persisted through an injected port) — no direct storage here.
+  const { entityId: selectedEntityId, setEntityId: persistEntityId } = useSelectedEntity();
+  const entityId = showEntities ? selectedEntityId ?? "" : "";
   const [section, setSection] = useState<Section>("projects");
   const [mobileView, setMobileView] = useState<"navigation" | "content">(
     "navigation",
@@ -107,14 +102,10 @@ export function UserDashboardPage({ projectId }: { projectId?: string }) {
         entities[0]?.id ??
         personal ??
         "";
-      setEntityId(next);
-      if (next) {
-        localStorage.setItem(WORKSPACE_KEY, next);
-        localStorage.removeItem(LEGACY_WORKSPACE_KEY);
-        void refreshConsumablesBalance().catch(() => undefined);
-      }
+      persistEntityId(next || null);
+      if (next) void refreshConsumablesBalance().catch(() => undefined);
     }
-  }, [me.data?.personalEntityId, entities, entityId]);
+  }, [me.data?.personalEntityId, entities, entityId, persistEntityId]);
   useEffect(() => {
     void consumablesApiClient
       .listCreditCoupons()
@@ -130,8 +121,7 @@ export function UserDashboardPage({ projectId }: { projectId?: string }) {
   }, [section, entityId, screenwriter]);
 
   const changeWorkspace = (id: string) => {
-    setEntityId(id);
-    localStorage.setItem(WORKSPACE_KEY, id);
+    persistEntityId(id || null);
     void refreshConsumablesBalance().catch(() => undefined);
     void qc.invalidateQueries({ queryKey: queryKeys.creditsBalances() });
     void qc.invalidateQueries({ queryKey: queryKeys.sharing() });

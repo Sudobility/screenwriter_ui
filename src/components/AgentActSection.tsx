@@ -2,30 +2,11 @@ import { useMemo, useState } from "react";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { AgentActResult, AgentOperation } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { characterNames, characterCues } from "@sudobility/screenwriter_lib";
+import { runAgentAct, applyAgentOperation } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
 const apply = "rounded border border-neutral-300 bg-white px-2 py-0.5 text-xs hover:bg-neutral-100 disabled:opacity-40";
-
-const MAX_SCENES = 160;
-const SCENE_TEXT_MAX = 1_500;
-
-function sceneInputs(host: ScriptEditorHost) {
-  return host.model
-    .scenes()
-    .map(s => {
-      const parts: string[] = [];
-      for (const id of s.elementIds) {
-        if (id === s.id) continue;
-        const t = host.model.element(id)?.text.plain.trim();
-        if (t) parts.push(t);
-      }
-      return { id: String(s.id), heading: s.headingText || "", text: parts.join(" ").slice(0, SCENE_TEXT_MAX) };
-    })
-    .filter(s => s.heading || s.text)
-    .slice(0, MAX_SCENES);
-}
 
 const describe = (op: AgentOperation): string =>
   op.kind === "comment"
@@ -46,33 +27,17 @@ export function AgentActSection({ host, onJumpTo }: { host: ScriptEditorHost; on
   const headingOf = useMemo(() => new Map(host.model.scenes().map(s => [String(s.id), s.headingText || "a scene"])), [host, result]);
 
   const propose = async () => {
-    const text = instruction.trim();
-    if (!text) return;
+    if (!instruction.trim()) return;
     setResult(null);
     setDone({});
-    const scenes = sceneInputs(host);
-    if (scenes.length === 0) return;
-    const res = await ai.run(client => client.agentAct({ instruction: text, scenes, characters: characterNames(host) }));
-    if (res) setResult(res.result);
+    const out = await runAgentAct(ai, host, instruction);
+    if (out.status === "ok") setResult(out.result);
   };
 
   const applyOp = (op: AgentOperation, i: number) => {
-    const local = { kind: "local-command" } as const;
-    if (op.kind === "comment") {
-      const r = host.execute([{ id: "note.add", params: { anchor: { kind: "scene", elementId: op.sceneId }, body: op.body, category: op.category, source: "ai", ...(op.suggestion ? { suggestion: op.suggestion } : {}) } }], local);
-      setDone(d => ({ ...d, [i]: r.ok ? "Comment added." : "Could not add the comment." }));
-      if (r.ok) onJumpTo(op.sceneId);
-      return;
-    }
-    // rename-character: rewrite every matching cue to the new name (upper-cased), each an undoable edit.
-    const cues = characterCues(host, op.from);
-    const to = op.to.trim().toUpperCase();
-    let n = 0;
-    for (const cue of cues) {
-      const range = { anchor: { elementId: cue.id, offset: 0 }, head: { elementId: cue.id, offset: cue.text.length } };
-      if (host.execute([{ id: "text.replaceRange", params: { range, text: to } }], local).ok) n++;
-    }
-    setDone(d => ({ ...d, [i]: n > 0 ? `Renamed ${n} cue${n === 1 ? "" : "s"}.` : "No matching cues to rename." }));
+    const { message, jumpToSceneId } = applyAgentOperation(host, op);
+    setDone(d => ({ ...d, [i]: message }));
+    if (jumpToSceneId) onJumpTo(jumpToSceneId);
   };
 
   return (

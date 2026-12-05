@@ -3,7 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useModelTick } from "@sudobility/screenwriter_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { insertShot, readSceneForShots, shotsForScene } from "@sudobility/screenwriter_lib";
+import { insertShotsIntoScene, shotsForScene } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { primary } from "./ai/shared";
 
@@ -25,22 +25,6 @@ export function InsertShotsSection({ host, scene, onJumpTo }: {
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  /** Propose + insert shots for one scene. Returns how many shots were inserted. */
-  const shotsForOne = async (sceneId: string): Promise<number> => {
-    const read = readSceneForShots(host, sceneId);
-    if (!read || read.elements.length === 0) return 0;
-    const res = await ai.run(client => client.insertShots({ scene: { heading: read.heading || undefined, elements: read.elements } }));
-    if (!res) return 0;
-    let inserted = 0;
-    // Insert in afterLine order; each anchor is a stable existing element id (or null = scene top), so order holds.
-    for (const shot of [...res.result.shots].sort((a, b) => a.afterLine - b.afterLine)) {
-      const afterElementId = shot.afterLine >= 1 && shot.afterLine <= read.elementIds.length ? read.elementIds[shot.afterLine - 1]! : null;
-      const id = insertShot(host, sceneId, afterElementId, { label: shot.label, description: shot.description, camera: shot.camera });
-      if (id) inserted++;
-    }
-    return inserted;
-  };
-
   const run = async () => {
     setError(null);
     setResult(null);
@@ -48,7 +32,7 @@ export function InsertShotsSection({ host, scene, onJumpTo }: {
     try {
       if (scope === "scene") {
         if (!scene) return;
-        const n = await shotsForOne(scene.id);
+        const n = await insertShotsIntoScene(ai, host, scene.id);
         setResult(n > 0 ? `Inserted ${n} shot${n === 1 ? "" : "s"}.` : "No shots were inserted.");
         if (n > 0) onJumpTo?.(scene.id);
       } else {
@@ -57,7 +41,7 @@ export function InsertShotsSection({ host, scene, onJumpTo }: {
         setProgress({ done: 0, total: targets.length });
         let total = 0;
         for (let i = 0; i < targets.length; i++) {
-          total += await shotsForOne(targets[i]!);
+          total += await insertShotsIntoScene(ai, host, targets[i]!);
           setProgress({ done: i + 1, total: targets.length });
           if (!ai.available) break;
         }

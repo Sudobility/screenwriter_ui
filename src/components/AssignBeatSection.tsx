@@ -3,8 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useModelTick } from "@sudobility/screenwriter_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { beatsList, setSceneBeat } from "@sudobility/screenwriter_lib";
-import { readScene } from "@sudobility/screenwriter_lib";
+import { assignBeatToScene, beatsList } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { primary } from "./ai/shared";
 
@@ -23,17 +22,6 @@ export function AssignBeatSection({ host, scene }: { host: ScriptEditorHost; sce
   const [error, setError] = useState<string | null>(null);
 
   const beats = beatsList(host);
-  const beatPayload = beats.map(b => ({ title: b.title || "(untitled beat)", body: b.body || undefined }));
-
-  const assignOne = async (sceneId: string): Promise<boolean> => {
-    const read = readScene(host, sceneId);
-    if (!read || read.elements.length === 0) return false;
-    const res = await ai.run(client => client.assignSceneBeat({ scene: { heading: read.heading || undefined, elements: read.elements }, beats: beatPayload }));
-    if (!res) return false; // consent/credits handled by AiNotices
-    const n = res.result.beatNumber;
-    if (n >= 1 && n <= beats.length) setSceneBeat(host, sceneId, beats[n - 1]!.id);
-    return true;
-  };
 
   const run = async () => {
     setError(null);
@@ -42,7 +30,7 @@ export function AssignBeatSection({ host, scene }: { host: ScriptEditorHost; sce
     try {
       if (scope === "scene") {
         if (!scene) return;
-        const ok = await assignOne(scene.id);
+        const ok = await assignBeatToScene(ai, host, scene.id);
         if (ok) {
           const b = host.model.scene(scene.id as never)?.beatId;
           const match = b ? beats.find(x => x.id === String(b)) : null;
@@ -53,7 +41,7 @@ export function AssignBeatSection({ host, scene }: { host: ScriptEditorHost; sce
         setProgress({ done: 0, total: scenes.length });
         let assigned = 0;
         for (let i = 0; i < scenes.length; i++) {
-          const ok = await assignOne(scenes[i]!);
+          const ok = await assignBeatToScene(ai, host, scenes[i]!);
           if (ok) assigned++;
           setProgress({ done: i + 1, total: scenes.length });
           if (!ai.available) break;

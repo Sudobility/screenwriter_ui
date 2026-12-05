@@ -3,7 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { NoteFixSuggestion } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { noteFixContext, fixEdits, applyFix, type NoteFixContext } from "@sudobility/screenwriter_lib";
+import { applyFix, fixEdits, runTonePass, type NoteFixContext } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
@@ -23,16 +23,12 @@ export function ToneSection({ host, sceneId, onJumpTo }: { host: ScriptEditorHos
   const run = async () => {
     setState(null);
     setApplied(null);
-    // We reuse note-fix.ts (built for comment fixes) to diff/apply/staleness-guard per-element edits.
-    // There is no AI note here, so we pass a synthetic note — category/body/title are unused by the
-    // fix machinery for this path; it only needs the shape. Do not "clean up" this placeholder.
-    const ctx = noteFixContext(host, { title: "Tone", body: "Tone pass", category: "pacing", anchors: [] }, sceneId);
-    if (!ctx) {
+    const out = await runTonePass(ai, host, sceneId, tone);
+    if (out.status === "no-scene") {
       setApplied("Put the caret in a scene with lines to retone first.");
       return;
     }
-    const res = await ai.run(client => client.tonePass({ scene: ctx.request.scene, tone }));
-    if (res) setState({ ctx, result: res.result });
+    if (out.status === "ok") setState({ ctx: out.ctx, result: out.result });
   };
 
   const apply = () => {

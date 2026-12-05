@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useScreenwriter } from "@sudobility/screenwriter_lib";
-import type { PropImageResult, PropVisualState } from "@sudobility/screenwriter_types";
+import { runGeneratePropLooks, runGeneratePropSheet, useScreenwriter } from "@sudobility/screenwriter_lib";
+import type { PropVisualState } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 import { ImageUploadButton } from "./ImageUploadButton";
@@ -8,7 +8,6 @@ import { cropLooks } from "./CharacterSheetSection";
 
 const empty: PropVisualState = { description: "", looksImageId: null, selectedLook: null, sheetImageId: null };
 const button = "rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-40";
-const asAction = <T,>(result: T) => ({ result, usage: { credits: 0, promptTokens: 0, completionTokens: 0 } });
 
 export function PropSheetSection({ documentId, propId, value, onChange }: {
   documentId: string;
@@ -51,18 +50,18 @@ export function PropSheetSection({ documentId, propId, value, onChange }: {
     const text = description.trim();
     if (text.length < 3) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generatePropLooks(documentId, propId, { description: text }).then(asAction<PropImageResult>));
-    if (result) onChange({ description: text, looksImageId: result.result.id, selectedLook: null, sheetImageId: null });
+    const out = await runGeneratePropLooks(ai, documentId, propId, text);
+    if (out.status === "ok") onChange({ description: text, looksImageId: out.result.id, selectedLook: null, sheetImageId: null });
   };
   const generateSheet = async () => {
     if (state.selectedLook === null || !tiles[state.selectedLook]) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generatePropSheet(documentId, propId, {
+    const out = await runGeneratePropSheet(ai, documentId, propId, {
       description: state.description,
       selectedLook: state.selectedLook!,
       referenceImage: tiles[state.selectedLook!]!,
-    }).then(asAction<PropImageResult>));
-    if (result) onChange({ ...state, sheetImageId: result.result.id });
+    });
+    if (out.status === "ok") onChange({ ...state, sheetImageId: out.result.id });
   };
 
   return <section className="space-y-3 rounded-lg border border-neutral-200 p-4" data-testid="prop-sheet-section">

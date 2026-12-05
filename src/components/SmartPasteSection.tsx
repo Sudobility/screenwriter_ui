@@ -11,7 +11,7 @@ import {
 } from "@sudobility/screenwriter_types";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { headingText, insertRows, pastedRows, scriptRows, type ScriptRow } from "@sudobility/screenwriter_lib";
+import { headingText, insertRows, pastedRows, runGenerateScript, runSmartPasteCharacters, runSmartPastePlots, runSmartPasteScript, scriptRows, type ScriptRow } from "@sudobility/screenwriter_lib";
 import { SKELETON_SECTIONS } from "@sudobility/screenwriter_lib";
 import { fromPasteEvent, readClipboard, type ClipboardText } from "@sudobility/screenwriter_lib";
 import { applyCharacters, applyPlots, planCharacters, planPlots, type CharacterPlan } from "@sudobility/screenwriter_lib";
@@ -125,21 +125,17 @@ export function SmartPasteSection({
     setNote(null);
     setUnticked(new Set());
     if (kind === "characters") {
-      const knownNames = host.model
-        .entities({ kind: "character" })
-        .map(e => e.name)
-        .slice(0, AI_ACTION_LIMITS.pasteKnownNamesMax);
-      const res = await ai.run(client => client.smartPasteCharacters({ text, ...(knownNames.length ? { knownNames } : {}) }));
-      if (res) setResult({ kind, characters: res.result.characters });
+      const out = await runSmartPasteCharacters(ai, host, text, AI_ACTION_LIMITS.pasteKnownNamesMax);
+      if (out.status === "ok") setResult({ kind, characters: out.result.characters });
     } else if (kind === "plots") {
-      const res = await ai.run(client => client.smartPastePlots({ text }));
-      if (res) setResult({ kind, plots: res.result });
+      const out = await runSmartPastePlots(ai, text);
+      if (out.status === "ok") setResult({ kind, plots: out.result });
     } else if (kind === "script") {
-      const res = await ai.run(client => client.smartPasteScript({ text }));
-      if (res) setResult({ kind, scenes: res.result.scenes, rows: pastedRows(res.result.scenes) });
+      const out = await runSmartPasteScript(ai, text);
+      if (out.status === "ok") setResult({ kind, scenes: out.result.scenes, rows: pastedRows(out.result.scenes) });
     } else {
-      const res = await ai.run(client => client.generateScript({ story: text }));
-      if (res) setResult({ kind, title: res.result.title, scenes: asPastedScenes(res.result), rows: scriptRows(res.result) });
+      const out = await runGenerateScript(ai, text);
+      if (out.status === "ok") setResult({ kind, title: out.result.title, scenes: asPastedScenes(out.result), rows: scriptRows(out.result) });
     }
   };
 

@@ -3,7 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { EntityView } from "@sudobility/writing_core";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { applyLineEdits, dialogueOf, scenesSpokenIn, type DialogueLine } from "@sudobility/screenwriter_lib";
+import { applyLineEdits, dialogueOf, runPolishDialogue, scenesSpokenIn, type DialogueLine } from "@sudobility/screenwriter_lib";
 import { getOwnSkeleton, getStages, skeletonForAi, stageLabel } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { WordDiff } from "./WordDiff";
@@ -42,16 +42,11 @@ export function PolishDialogueSection({ host, entity }: { host: ScriptEditorHost
   const polish = async () => {
     setNote(null);
     setProposals(null);
-    const res = await ai.run(client => client.polishCharacterDialogue({ character: entity.name, skeleton, dialogues: usable.map(l => ({ id: l.id, text: l.text })), intensity }));
-    if (!res) return;
-    const byId = new Map(usable.map(l => [l.id, l]));
-    const next = res.result.dialogues.flatMap(d => {
-      const line = byId.get(d.id);
-      return line && d.text.trim() !== line.text.trim() ? [{ line, after: d.text }] : [];
-    });
-    setProposals(next);
+    const out = await runPolishDialogue(ai, entity.name, skeleton, usable, intensity);
+    if (out.status !== "ok") return;
+    setProposals(out.result);
     setUnticked(new Set());
-    if (next.length === 0) setNote("The AI found nothing worth changing: these lines already fit.");
+    if (out.result.length === 0) setNote("The AI found nothing worth changing: these lines already fit.");
   };
 
   const chosen = (proposals ?? []).filter(p => !unticked.has(p.line.id));

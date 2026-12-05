@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { skeletonForAi, mergeSkeleton, type Skeleton } from "@sudobility/screenwriter_lib";
+import { runGenerateCharacterSkeleton, type Skeleton } from "@sudobility/screenwriter_lib";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 import { SKELETON_SECTIONS } from "@sudobility/screenwriter_lib";
@@ -21,14 +21,13 @@ export function GenerateSkeletonBox({ existing, onApply }: { existing: Skeleton;
 
   const generate = async () => {
     setNote(null);
-    const res = await ai.run(client => client.generateCharacterSkeleton({ text }));
-    if (!res) return;
-    const { skeleton, filled } = mergeSkeleton(existing, skeletonForAi(res.result.skeleton as Skeleton) as Skeleton);
-    onApply(skeleton);
+    const out = await runGenerateCharacterSkeleton(ai, existing, text);
+    if (out.status !== "ok") return;
+    onApply(out.result.skeleton);
     setNote(
-      filled.length === 0
+      out.result.filled.length === 0
         ? "Nothing new to fill in: every field the description covers already has a value."
-        : `Filled in ${filled.length} field${filled.length === 1 ? "" : "s"}: ${filled.map(label).join(", ")}. Fields you had already filled in were kept.`
+        : `Filled in ${out.result.filled.length} field${out.result.filled.length === 1 ? "" : "s"}: ${out.result.filled.map(label).join(", ")}. Fields you had already filled in were kept.`
     );
     setText("");
   };

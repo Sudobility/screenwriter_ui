@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { GenerateScriptResult } from "@sudobility/screenwriter_types";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { headingText, insertScript } from "@sudobility/screenwriter_lib";
+import { headingText, insertScript, runGenerateScript } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const btn = "border border-neutral-300 rounded px-2 py-1 text-xs hover:bg-neutral-100 disabled:opacity-50";
@@ -25,8 +25,8 @@ export function GenerateScriptSection({ host, onInserted }: { host: ScriptEditor
   const generate = async () => {
     setNote(null);
     setScript(null);
-    const res = await ai.run(client => client.generateScript({ story, ...(title.trim() ? { title: title.trim() } : {}) }));
-    if (res) setScript(res.result);
+    const out = await runGenerateScript(ai, story, title);
+    if (out.status === "ok") setScript(out.result);
   };
 
   const insert = () => {

@@ -1,7 +1,7 @@
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { VoiceProfile } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { characterLines } from "@sudobility/screenwriter_lib";
+import { characterLines, runVoiceProfile } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const button = "rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-40";
@@ -28,10 +28,8 @@ export function VoiceProfileBox({ host, name, aliases, value, onChange }: {
   const ai = useAiActions();
 
   const generate = async () => {
-    const lines = characterLines(host, [name, ...aliases]);
-    if (lines.length === 0) return;
-    const res = await ai.run(client => client.voiceProfile({ name, lines }));
-    if (res) onChange(res.result);
+    const out = await runVoiceProfile(ai, host, name, aliases);
+    if (out.status === "ok") onChange(out.result);
   };
 
   const lineCount = characterLines(host, [name, ...aliases]).length;

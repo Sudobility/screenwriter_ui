@@ -8,8 +8,8 @@ import { getSelectionStore, IndexCards, PageView, ScriptEditor, useLayout, type 
 import { StylePicker } from "../components/StylePicker";
 import { SlidePanel } from "@sudobility/building_blocks";
 import { IconButton, PanelFrame } from "@sudobility/screenwriter_ui";
-import { useDocumentSession, useScreenwriter, type RebasedEvent, type SessionSyncStatus } from "@sudobility/screenwriter_lib";
-import { useMembers } from "@sudobility/screenwriter_client";
+import { useDocumentSession, type RebasedEvent, type SessionSyncStatus } from "@sudobility/screenwriter_lib";
+import { useMembers, useUpdateDocument } from "@sudobility/screenwriter_client";
 import { useAppConfig } from "../config/app-config";
 import { sessionToHost } from "../adapter/session-host";
 import { RevisionIndicator, RevisionsPanel } from "../components/RevisionsPanel";
@@ -82,7 +82,7 @@ export function statusLabel(s: SessionSyncStatus | null): { label: string; tone:
 }
 
 function Editor({ documentId }: { documentId: string }) {
-  const sw = useScreenwriter();
+  const updateDocument = useUpdateDocument(documentId);
   const { devAuth } = useAppConfig();
   const navigate = useNavigate();
   const lang = useLang();
@@ -277,7 +277,7 @@ function Editor({ documentId }: { documentId: string }) {
     const t = title.trim();
     if (!session || !t || t === session.detail?.title) return;
     try {
-      await sw.client.updateDocument(documentId, { title: t });
+      await updateDocument.mutateAsync({ title: t });
     } catch (e) {
       console.error("title update failed", e);
     }

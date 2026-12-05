@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import { useScreenwriter } from "@sudobility/screenwriter_lib";
-import type { CharacterImageResult, CharacterVisualState } from "@sudobility/screenwriter_types";
+import { runGenerateCharacterLooks, runGenerateCharacterSheet, useScreenwriter } from "@sudobility/screenwriter_lib";
+import type { CharacterVisualState } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 import { ImageUploadButton } from "./ImageUploadButton";
 
 const empty: CharacterVisualState = { description: "", looksImageId: null, selectedLook: null, sheetImageId: null };
 const button = "rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-40";
-const asAction = <T,>(result: T) => ({ result, usage: { credits: 0, promptTokens: 0, completionTokens: 0 } });
 
 export function cropLooks(bitmap: ImageBitmap): string[] {
   const cellWidth = Math.floor(bitmap.width / 4);
@@ -71,18 +70,18 @@ export function CharacterSheetSection({ documentId, characterId, characterInfo, 
   const generateLooks = async () => {
     if (composed.length < 3) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generateCharacterLooks(documentId, characterId, { description: composed }).then(asAction<CharacterImageResult>));
-    if (result) onChange({ description: description.trim(), looksImageId: result.result.id, selectedLook: null, sheetImageId: null });
+    const out = await runGenerateCharacterLooks(ai, documentId, characterId, composed);
+    if (out.status === "ok") onChange({ description: description.trim(), looksImageId: out.result.id, selectedLook: null, sheetImageId: null });
   };
   const generateSheet = async () => {
     if (state.selectedLook === null || !tiles[state.selectedLook] || composed.length < 3) return;
     setLoadError(null);
-    const result = await ai.run(client => client.generateCharacterSheet(documentId, characterId, {
+    const out = await runGenerateCharacterSheet(ai, documentId, characterId, {
       description: composed,
       selectedLook: state.selectedLook!,
       referenceImage: tiles[state.selectedLook!]!,
-    }).then(asAction<CharacterImageResult>));
-    if (result) onChange({ ...state, sheetImageId: result.result.id });
+    });
+    if (out.status === "ok") onChange({ ...state, sheetImageId: out.result.id });
   };
 
   return <section className="space-y-3 rounded-lg border border-neutral-200 p-4" data-testid="character-sheet-section">

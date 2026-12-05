@@ -4,7 +4,7 @@ import type { ScriptElement } from "@sudobility/screenwriter_types";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { useModelTick } from "@sudobility/screenwriter_ui";
-import { readScene, replaceSceneBody, speakersIn } from "@sudobility/screenwriter_lib";
+import { readScene, replaceSceneBody, runPolishScene, speakersIn } from "@sudobility/screenwriter_lib";
 import { getOwnSkeleton, getStages, skeletonForAi, stageLabel } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
@@ -66,14 +66,8 @@ export function PolishSceneSection({ host, scene }: { host: ScriptEditorHost; sc
     if (!scene || !read) return;
     setNote(null);
     setProposal(null);
-    const res = await ai.run(client =>
-      client.polishScene({
-        scene: { heading: read.heading, elements: read.elements },
-        characters: characters.map(c => ({ name: c.entity.name, skeleton: c.skeleton })),
-        intensity,
-      })
-    );
-    if (res) setProposal({ before: read.elements, after: res.result.elements, sceneId: scene.id });
+    const out = await runPolishScene(ai, read, characters.map(c => ({ name: c.entity.name, skeleton: c.skeleton })), intensity);
+    if (out.status === "ok") setProposal({ before: read.elements, after: out.result, sceneId: scene.id });
   };
 
   const replace = () => {

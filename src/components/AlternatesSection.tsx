@@ -1,8 +1,7 @@
 import { useState } from "react";
-import type { ElementId } from "@sudobility/writing_core";
 import { useEditorSelection, type ScriptEditorHost } from "@sudobility/writing_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { noteFixContext, type NoteFixContext } from "@sudobility/screenwriter_lib";
+import { applyLineAlternate, runLineAlternates, type NoteFixContext } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
@@ -26,31 +25,22 @@ export function AlternatesSection({ host, onJumpTo }: { host: ScriptEditorHost; 
       setMsg("Put the caret on a line first.");
       return;
     }
-    const scene = host.model.sceneOf(targetId as ElementId);
-    // Reuses note-fix.ts for its scene-element snapshot + `seen` staleness map. No AI note exists here,
-    // so the note is synthetic; category/body/title are unused on this path. Keep the placeholder.
-    const ctx = noteFixContext(host, { title: "Alternates", body: "Line alternates", category: "pacing", anchors: [] }, scene ? String(scene.id) : undefined);
-    if (!ctx || !ctx.seen.has(targetId)) {
+    const out = await runLineAlternates(ai, host, targetId);
+    if (out.status === "no-line") {
       setMsg("Put the caret on an action, dialogue or similar line.");
       return;
     }
-    const res = await ai.run(client => client.lineAlternates({ scene: ctx.request.scene, targetId, count: 3 }));
-    if (res) setState({ ctx, targetId, stored: ctx.seen.get(targetId)!.stored, options: res.result.alternates });
+    if (out.status === "ok") setState({ ctx: out.ctx, targetId, stored: out.stored, options: out.options });
   };
 
   const choose = (text: string) => {
     if (!state) return;
-    if (host.model.element(state.targetId as ElementId)?.text.plain !== state.stored) {
-      setState(null);
-      setMsg("The line changed since — generate alternates again.");
-      return;
-    }
-    const range = { anchor: { elementId: state.targetId, offset: 0 }, head: { elementId: state.targetId, offset: state.stored.length } };
-    const ok = host.execute([{ id: "text.replaceRange", params: { range, text } }], { kind: "local-command" }).ok;
+    const r = applyLineAlternate(host, state.ctx, state.targetId, state.stored, text);
     setState(null);
-    if (ok) {
+    if (r.status === "stale") setMsg("The line changed since — generate alternates again.");
+    else if (r.status === "ok") {
       setMsg("Line replaced.");
-      onJumpTo(state.ctx.sceneId);
+      onJumpTo(r.sceneId);
     } else setMsg("Could not replace the line.");
   };
 

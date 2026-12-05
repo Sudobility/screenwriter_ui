@@ -4,7 +4,7 @@ import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import { useModelTick } from "@sudobility/screenwriter_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { applyShotStoryboard, getShotStoryboard, type StoryboardScene } from "@sudobility/screenwriter_lib";
-import { readSceneForShots, shotsForScene, cameraNote, type ShotView } from "@sudobility/screenwriter_lib";
+import { readSceneForShots, shotsForScene, cameraNote, runStoryboardFromShot, type ShotView } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { primary, btn } from "./ai/shared";
 
@@ -42,19 +42,12 @@ export function StoryboardSection({ host, documentId, scene, onView }: {
   const boardShot = async (shot: ShotView, sceneCtx: StoryboardScene): Promise<boolean> => {
     setStatus(cur => ({ ...cur, [shot.id]: "busy" }));
     try {
-      const trimmed = instructions.trim() || undefined;
-      const res = await ai.run(client =>
-        client.storyboardFromShot({
-          shot: { label: shot.label || undefined, description: shot.description || shot.label || "the shot", camera: cameraNote(shot.camera) || undefined },
-          scene: { heading: sceneCtx.heading, elements: sceneCtx.elements },
-          ...(trimmed ? { instructions: trimmed } : {}),
-        }),
-      );
-      if (!res) {
+      const out = await runStoryboardFromShot(ai, shot, sceneCtx, instructions.trim() || undefined);
+      if (out.status !== "ok") {
         setStatus(cur => ({ ...cur, [shot.id]: "idle" }));
         return false; // consent needed, or an error surfaced by AiNotices
       }
-      await applyShotStoryboard(sw, host, documentId, shot.id, shot.label || `Shot ${shot.number}`, res.result, sceneCtx, instructions.trim() || undefined);
+      await applyShotStoryboard(sw, host, documentId, shot.id, shot.label || `Shot ${shot.number}`, out.result, sceneCtx, instructions.trim() || undefined);
       setStatus(cur => ({ ...cur, [shot.id]: "done" }));
       return true;
     } catch (e) {

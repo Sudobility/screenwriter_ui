@@ -4,7 +4,7 @@ import { useEditorSelection, type ScriptEditorHost } from "@sudobility/writing_u
 import { REVIEW_CATEGORIES, type AiNote, type ReviewCategory, type Severity } from "@sudobility/screenwriter_types";
 import { useModelTick } from "@sudobility/screenwriter_ui";
 import { useAiActions } from "@sudobility/screenwriter_ui";
-import { applyFix, noteFixContext } from "@sudobility/screenwriter_lib";
+import { fixAllTodosWithAi } from "@sudobility/screenwriter_lib";
 import { AiNotices } from "./AiNotices";
 import { NoteFixes } from "./NoteFixes";
 
@@ -158,21 +158,10 @@ export function CommentsPanel({
     if (todos.length === 0) return;
     setBatching(true);
     setBatchMsg(null);
-    let fixed = 0;
-    let skipped = 0;
     try {
-      for (const n of todos) {
-        const sceneId = sceneOf(n)?.id ?? null;
-        const ctx = noteFixContext(host, asAiNote(n, sceneId), sceneId ?? undefined);
-        if (!ctx) { skipped++; continue; }
-        const res = await ai.run(client => client.suggestNoteFix(ctx.request));
-        if (!res) return; // consent/credits/paywall interrupted — the notices explain; the writer retries
-        const best = res.result.suggestions[0];
-        if (!best) { skipped++; continue; }
-        if (applyFix(host, ctx, best).applied > 0) { setStatus(n.id, "completed"); fixed++; }
-        else skipped++;
-      }
-      setBatchMsg(`Fixed ${fixed} TODO${fixed === 1 ? "" : "s"} with AI${skipped ? `, left ${skipped} that need a manual change` : ""}. Undo from the editor if needed.`);
+      const r = await fixAllTodosWithAi(ai, host);
+      if (!r.interrupted)
+        setBatchMsg(`Fixed ${r.fixed} TODO${r.fixed === 1 ? "" : "s"} with AI${r.skipped ? `, left ${r.skipped} that need a manual change` : ""}. Undo from the editor if needed.`);
     } finally {
       setBatching(false);
     }

@@ -1,22 +1,11 @@
 import { useState } from "react";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
 import type { LoglineSynopsisResult } from "@sudobility/screenwriter_types";
+import { runLoglineSynopsis } from "@sudobility/screenwriter_lib";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
-
-const MAX = 120_000;
-
-/** The whole script as plain text (headings + lines, in order), capped for the request body. */
-function serializeScript(host: ScriptEditorHost): string {
-  const lines: string[] = [];
-  for (const e of host.model.elements()) {
-    const t = e.text.plain.trim();
-    if (t) lines.push(t);
-  }
-  return lines.join("\n").slice(0, MAX);
-}
 
 function Field({ label, text }: { label: string; text: string }) {
   const copy = () => void navigator.clipboard?.writeText(text).catch(() => undefined);
@@ -43,13 +32,12 @@ export function LoglineSynopsisSection({ host }: { host: ScriptEditorHost }) {
 
   const generate = async () => {
     setMessage(null);
-    const script = serializeScript(host);
-    if (!script) {
+    const out = await runLoglineSynopsis(ai, host);
+    if (out.status === "empty") {
       setMessage("Write some script first.");
       return;
     }
-    const res = await ai.run(client => client.loglineSynopsis({ script }));
-    if (res) setResult(res.result);
+    if (out.status === "ok") setResult(out.result);
   };
 
   return (

@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@sudobility/components";
 import type { ScriptEditorHost } from "@sudobility/writing_ui";
-import { useScreenwriter } from "@sudobility/screenwriter_lib";
+import { runRevisionDiff, useScreenwriter } from "@sudobility/screenwriter_lib";
 import { useSnapshots } from "@sudobility/screenwriter_client";
 import type { RevisionChangeKind, RevisionDiffResult } from "@sudobility/screenwriter_types";
 import { useAiActions } from "@sudobility/screenwriter_ui";
 import { AiNotices } from "./AiNotices";
 
 const primary = "bg-neutral-900 text-white rounded px-3 py-1 text-sm hover:bg-neutral-800 disabled:opacity-50";
-
-const MAX = 120_000;
 
 const KIND_CLASS: Record<RevisionChangeKind, string> = {
   added: "bg-emerald-100 text-emerald-800",
@@ -18,16 +16,6 @@ const KIND_CLASS: Record<RevisionChangeKind, string> = {
   moved: "bg-sky-100 text-sky-800",
   other: "bg-neutral-100 text-neutral-700",
 };
-
-/** A DocumentJSON (or the live model) serialized to plain text for the diff, capped. */
-function textOf(elements: readonly { text: { plain: string } }[]): string {
-  const lines: string[] = [];
-  for (const e of elements) {
-    const t = e.text.plain.trim();
-    if (t) lines.push(t);
-  }
-  return lines.join("\n").slice(0, MAX);
-}
 
 /**
  * What changed in the STORY since a snapshot: an AI comparison of a chosen snapshot against the current script,
@@ -54,16 +42,12 @@ export function RevisionSummarySection({ documentId, host }: { documentId: strin
       setMessage("Take a snapshot first, then compare the current script against it.");
       return;
     }
-    const before = textOf(await sw.client.getSnapshotContent(snap.id).then(d => d.elements).catch(() => []));
-    const after = textOf(host.model.elements());
-    if (!before || !after) {
+    const out = await runRevisionDiff(ai, sw.client, host, snap);
+    if (out.status === "no-content") {
       setMessage("Could not read one of the versions.");
       return;
     }
-    const res = await ai.run(client =>
-      client.revisionDiff({ before, after, beforeLabel: snap.name || "Snapshot", afterLabel: "Current" })
-    );
-    if (res) setResult(res.result);
+    if (out.status === "ok") setResult(out.result);
   };
 
   return (
