@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { ApiKeySummary } from "@sudobility/screenwriter_types";
 import { useApiKeys } from "@sudobility/screenwriter_lib";
 import { FormModal, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@sudobility/components";
+import { McpConnectPage } from "@sudobility/mcp_pages";
 import { useAppConfig } from "../config/app-config";
 import { mcpAddCommand, mcpJsonConfig } from "@sudobility/screenwriter_ui";
 
@@ -65,6 +66,7 @@ function ConnectSection({ revealedKey }: { revealedKey: string | null }) {
 }
 
 export function KeysPage() {
+  const { apiUrl, appName } = useAppConfig();
   const k = useApiKeys();
   const [name, setName] = useState("");
   const [scope, setScope] = useState<"read" | "read_write">("read_write");
@@ -212,6 +214,9 @@ export function KeysPage() {
           </tbody>
         </table>
       )}
+
+      {/* The hosted MCP server (the API's own /mcp, browser sign-in, no key): plugin download + server URL. */}
+      <McpConnectPage apiUrl={apiUrl} productName={appName} className="mt-8 border-t border-neutral-200 pt-6" />
 
       <ConnectSection revealedKey={k.revealed?.key ?? null} />
 

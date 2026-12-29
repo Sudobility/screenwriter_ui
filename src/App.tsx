@@ -12,6 +12,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { DocsPage } from "./pages/DocsPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { OAuthAuthorizePage } from "./pages/OAuthAuthorizePage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { TermsPage } from "./pages/TermsPage";
@@ -69,6 +70,9 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<LanguageRedirect isLanguageSupported={isLanguageSupported} />} />
+      {/* MCP sign-in approval: the API redirects the browser to this one fixed URL, so it is not language-prefixed
+          (the language redirect would drop the query string) and it renders signed out (see OAuthAuthorizePage). */}
+      <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
       <Route path="/:lang" element={<LanguageValidator isLanguageSupported={isLanguageSupported} />}>
         <Route element={<ScreenContainerLayout />}>
           <Route index element={<HomeRoute />} />
