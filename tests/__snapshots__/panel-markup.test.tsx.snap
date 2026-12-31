@@ -1,0 +1,1193 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the web markup of the panel chrome > PanelFrame: a bar with title, subtitle and Close over the scroller 1`] = `
+<div
+  aria-label="Comments"
+  class="flex h-full w-full flex-col overflow-hidden bg-background print:hidden"
+  data-testid="comments-panel"
+>
+  <div
+    class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+  >
+    <div
+      class="min-w-0 flex-1 px-1"
+    >
+      <div
+        class="min-w-0"
+      >
+        <div
+          class="truncate text-base font-semibold text-foreground"
+        >
+          Comments
+        </div>
+        <div
+          class="truncate text-xs text-muted-foreground"
+        >
+          3 open
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex shrink-0 flex-row items-center gap-1"
+    >
+      <div
+        class="relative inline-block"
+      >
+        <button
+          aria-label="Close"
+          class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+          data-testid="panel-close"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-5 w-5"
+            data-slot="icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M6 18 18 6M6 6l12 12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="min-h-0 flex-1 overflow-auto"
+  >
+    <div
+      class="flex flex-col gap-4 p-3"
+    >
+      <span
+        data-testid="inside"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > PanelFrame: no subtitle, its own label, close text and body classes 1`] = `
+<div
+  aria-label="Title page editor"
+  class="flex h-full w-full flex-col overflow-hidden bg-background print:hidden"
+  data-testid="title-page-panel"
+>
+  <div
+    class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+  >
+    <div
+      class="min-w-0 flex-1 px-1"
+    >
+      <div
+        class="min-w-0"
+      >
+        <div
+          class="truncate text-base font-semibold text-foreground"
+        >
+          Title page
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex shrink-0 flex-row items-center gap-1"
+    >
+      <div
+        class="relative inline-block"
+      >
+        <button
+          aria-label="Done"
+          class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+          data-testid="panel-close"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-5 w-5"
+            data-slot="icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M6 18 18 6M6 6l12 12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="min-h-0 flex-1 overflow-auto"
+  >
+    <div
+      class="flex flex-col p-0"
+    >
+      x
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the action about to slide out 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="true"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0 translate-x-0 motion-reduce:translate-x-0 motion-reduce:transition-none motion-reduce:hidden"
+      style="z-index: 2;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <button
+            aria-label="Back"
+            class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 flex-row items-center gap-0.5 rounded pl-0.5 pr-1.5 text-muted-foreground transition hover:opacity-70"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                Polish dialogue
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <span
+              data-testid="detail"
+              data-top="false"
+            >
+              polish
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the action over the list 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="false"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0"
+      style="z-index: 2;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <button
+            aria-label="Back"
+            class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 flex-row items-center gap-0.5 rounded pl-0.5 pr-1.5 text-muted-foreground transition hover:opacity-70"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                Polish dialogue
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <span
+              data-testid="detail"
+              data-top="true"
+            >
+              polish
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the action placed off to the right 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="false"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0 translate-x-full motion-reduce:translate-x-0 motion-reduce:transition-none"
+      style="z-index: 2;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <button
+            aria-label="Back"
+            class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 flex-row items-center gap-0.5 rounded pl-0.5 pr-1.5 text-muted-foreground transition hover:opacity-70"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                Polish dialogue
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <span
+              data-testid="detail"
+              data-top="true"
+            >
+              polish
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the action sliding in 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="false"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0 translate-x-0 transition-transform duration-300 ease-out motion-reduce:translate-x-0 motion-reduce:transition-none"
+      style="z-index: 2;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <button
+            aria-label="Back"
+            class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 flex-row items-center gap-0.5 rounded pl-0.5 pr-1.5 text-muted-foreground transition hover:opacity-70"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                Polish dialogue
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <span
+              data-testid="detail"
+              data-top="true"
+            >
+              polish
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the action sliding out 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="true"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0 translate-x-full transition-transform duration-300 ease-out motion-reduce:translate-x-0 motion-reduce:transition-none motion-reduce:hidden"
+      style="z-index: 2;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <button
+            aria-label="Back"
+            class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 flex-row items-center gap-0.5 rounded pl-0.5 pr-1.5 text-muted-foreground transition hover:opacity-70"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                Polish dialogue
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <span
+              data-testid="detail"
+              data-top="false"
+            >
+              polish
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the list again 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="true"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`the web markup of the panel chrome > the wizard stack: the list, an action sliding in, at rest, and back > the list alone 1`] = `
+<div
+  aria-label="AI"
+  class="h-full w-full overflow-hidden bg-background"
+  data-testid="ai-panel"
+>
+  <div
+    class="relative h-full w-full overflow-hidden bg-card"
+  >
+    <div
+      class="absolute inset-0"
+      style="z-index: 1;"
+    >
+      <div
+        class="flex h-full w-full flex-col overflow-hidden bg-background"
+      >
+        <div
+          class="flex h-12 shrink-0 flex-row items-center gap-1 border-b border-border bg-card px-2"
+        >
+          <div
+            class="min-w-0 flex-1 px-1"
+          >
+            <div
+              class="min-w-0"
+            >
+              <div
+                class="truncate text-base font-semibold text-foreground"
+              >
+                AI
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex shrink-0 flex-row items-center gap-1"
+          >
+            <div
+              class="relative inline-block"
+            >
+              <button
+                aria-label="Close"
+                class="appearance-none border-0 bg-transparent p-0 text-left cursor-pointer inline-flex h-8 w-8 flex-row items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                data-testid="ai-close"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-5 w-5"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="min-h-0 flex-1 overflow-auto"
+        >
+          <div
+            class="flex flex-col gap-3 p-3"
+          >
+            <button
+              data-testid="open"
+              data-top="true"
+            >
+              open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
