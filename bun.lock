@@ -6,17 +6,17 @@
       "name": "@sudobility/screenwriter_ui",
       "devDependencies": {
         "@eslint/js": "~10.0.1",
-        "@sudobility/components": "^5.3.90",
-        "@sudobility/components-rn": "^1.0.171",
+        "@sudobility/components": "^5.3.92",
+        "@sudobility/components-rn": "^1.0.173",
         "@sudobility/design": "^1.1.74",
-        "@sudobility/screenwriter_client": "^0.1.37",
-        "@sudobility/screenwriter_lib": "^0.1.41",
+        "@sudobility/screenwriter_client": "^0.1.39",
+        "@sudobility/screenwriter_lib": "^0.1.43",
         "@sudobility/screenwriter_types": "^0.1.34",
         "@sudobility/types": "^1.11.3",
-        "@sudobility/ui": ">=0.0.13",
-        "@sudobility/writing_core": "^0.1.13",
-        "@sudobility/writing_formats": "^0.1.15",
-        "@sudobility/writing_ui": "^0.1.29",
+        "@sudobility/ui": ">=0.0.15",
+        "@sudobility/writing_core": "^0.1.14",
+        "@sudobility/writing_formats": "^0.1.16",
+        "@sudobility/writing_ui": "^0.1.30",
         "@tanstack/react-query": "~5.104.5",
         "@testing-library/dom": "~10.4.2",
         "@testing-library/jest-dom": "~7.0.1",
@@ -41,15 +41,15 @@
         "zustand": "~5.0.16",
       },
       "peerDependencies": {
-        "@sudobility/components-rn": "^1.0.171",
-        "@sudobility/screenwriter_client": "^0.1.37",
-        "@sudobility/screenwriter_lib": "^0.1.41",
+        "@sudobility/components-rn": "^1.0.173",
+        "@sudobility/screenwriter_client": "^0.1.39",
+        "@sudobility/screenwriter_lib": "^0.1.43",
         "@sudobility/screenwriter_types": "^0.1.34",
         "@sudobility/types": "^1.11.3",
-        "@sudobility/ui": ">=0.0.13",
-        "@sudobility/writing_core": "^0.1.13",
-        "@sudobility/writing_formats": "^0.1.15",
-        "@sudobility/writing_ui": "^0.1.29",
+        "@sudobility/ui": ">=0.0.15",
+        "@sudobility/writing_core": "^0.1.14",
+        "@sudobility/writing_formats": "^0.1.16",
+        "@sudobility/writing_ui": "^0.1.30",
         "@tanstack/react-query": "~5.104.5",
         "react": "^18.0.0 || ^19.0.0",
         "react-dom": "^18.0.0 || ^19.0.0",
@@ -680,9 +680,9 @@
 
     "@sudobility/building_blocks_rn": ["@sudobility/building_blocks_rn@0.0.138", "https://npm.pkg.github.com/download/@sudobility/building_blocks_rn/0.0.138/88f367f496af6eaec3f573eba92edd8a5d2ac850", { "peerDependencies": { "@react-native-async-storage/async-storage": ">=1.0.0", "@react-navigation/bottom-tabs": ">=7.0.0", "@react-navigation/native": ">=7.0.0", "@react-navigation/native-stack": ">=7.0.0", "@sudobility/auth_lib": ">=0.0.135", "@sudobility/components-rn": "^1.0.166", "@sudobility/design": "^1.1.73", "@sudobility/native_modules_rn": ">=0.0.1", "@sudobility/navigation": ">=0.0.3", "@sudobility/types": "^1.11.3", "i18next": "^23.0.0 || ^24.0.0 || ^25.0.0", "react": "^18.0.0 || ^19.0.0", "react-i18next": "^14.0.0 || ^15.0.0 || ^16.0.0", "react-native": ">=0.72.0", "react-native-in-app-review": ">=4.4.2", "react-native-localize": ">=3.0.0", "react-native-safe-area-context": ">=4.0.0" } }, "sha512-sNWhp6j8RpqC8a8B9hdZB6L7Znr6d7H/y6IdPslJEKWxP1+tMgd5+IbzZkJxAgcT1EgL8Pclqf413CrCLt/s7g=="],
 
-    "@sudobility/components": ["@sudobility/components@5.3.90", "https://npm.pkg.github.com/download/@sudobility/components/5.3.90/73bb29fa5f429da406c567ad9690be276303b45c", { "dependencies": { "jsqr": "^1.4.0" }, "optionalDependencies": { "@rollup/rollup-linux-x64-gnu": "4.52.5", "@rollup/rollup-linux-x64-musl": "4.52.5" }, "peerDependencies": { "@heroicons/react": ">=2.0.0", "@radix-ui/react-alert-dialog": ">=1.0.0", "@radix-ui/react-dialog": ">=1.0.0", "@radix-ui/react-label": ">=2.0.0", "@radix-ui/react-select": ">=2.0.0", "@radix-ui/react-slot": ">=1.0.0", "@radix-ui/react-switch": ">=1.0.0", "@radix-ui/react-tabs": ">=1.0.0", "@revenuecat/purchases-js": "^1.0.0", "@sudobility/design": "^1.1.74", "@sudobility/di": "^1.5.92", "@sudobility/types": "^1.11.3", "class-variance-authority": ">=0.7.0", "clsx": ">=2.0.0", "firebase": "^12.0.0", "i18next": ">=23.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "react-i18next": ">=14.0.0", "react-router-dom": ">=6.0.0", "recharts": "^3.0.0", "tailwind-merge": ">=2.0.0", "web-vitals": ">=3.0.0" } }, "sha512-1sN8g1lfcMe4Idiii9awy0ZtuXzwWxq9G7NvzdjJikU7y3/ZwYD1U8U0owqp+W7IvBLImMY2Rk/fcanpa1gHxA=="],
+    "@sudobility/components": ["@sudobility/components@5.3.92", "https://npm.pkg.github.com/download/@sudobility/components/5.3.92/86738614ecd3c11eadabb547df8088a16d33bdb0", { "dependencies": { "jsqr": "^1.4.0" }, "optionalDependencies": { "@rollup/rollup-linux-x64-gnu": "4.52.5", "@rollup/rollup-linux-x64-musl": "4.52.5" }, "peerDependencies": { "@heroicons/react": ">=2.0.0", "@radix-ui/react-alert-dialog": ">=1.0.0", "@radix-ui/react-dialog": ">=1.0.0", "@radix-ui/react-label": ">=2.0.0", "@radix-ui/react-select": ">=2.0.0", "@radix-ui/react-slot": ">=1.0.0", "@radix-ui/react-switch": ">=1.0.0", "@radix-ui/react-tabs": ">=1.0.0", "@revenuecat/purchases-js": "^1.0.0", "@sudobility/design": "^1.1.74", "@sudobility/di": "^1.5.92", "@sudobility/types": "^1.11.3", "class-variance-authority": ">=0.7.0", "clsx": ">=2.0.0", "firebase": "^12.0.0", "i18next": ">=23.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "react-i18next": ">=14.0.0", "react-router-dom": ">=6.0.0", "recharts": "^3.0.0", "tailwind-merge": ">=2.0.0", "web-vitals": ">=3.0.0" } }, "sha512-h5dSF+4axRKmQX1bpwyRUxdagOtfnVikHRBagHWKXlC2NK430LhZmvw0//gkO09JfHm2paxQNgBPIzCebg4Lpw=="],
 
-    "@sudobility/components-rn": ["@sudobility/components-rn@1.0.171", "https://npm.pkg.github.com/download/@sudobility/components-rn/1.0.171/aca189bd4643c1e18672f7216f40868f720837e5", { "peerDependencies": { "@react-native-clipboard/clipboard": ">=1.0.0", "@react-native-community/slider": "^4.5.1", "@react-native-segmented-control/segmented-control": ">=2.5.0", "@react-navigation/native": ">=7.0.0", "@react-navigation/native-stack": ">=7.0.0", "@react-navigation/stack": ">=7.0.0", "@sudobility/design": "^1.1.74", "@sudobility/types": "^1.11.3", "class-variance-authority": "^0.7.0", "clsx": "^2.0.0", "nativewind": ">=4.0.0", "react": "^18.0.0 || ^19.0.0", "react-native": ">=0.72.0", "react-native-gesture-handler": ">=2.0.0", "react-native-reanimated": ">=3.0.0", "react-native-safe-area-context": ">=4.0.0", "react-native-screens": ">=4.0.0", "react-native-svg": ">=13.0.0", "tailwind-merge": ">=2.0.0" } }, "sha512-xZIO6FAg7pOh0nW9XowsYzfXQPkfXRnXnFd1ZoeoVCR/i1SMuRb/CjZFWa/OOs/xIHzcb4hpA0m3Or101kC6bg=="],
+    "@sudobility/components-rn": ["@sudobility/components-rn@1.0.173", "https://npm.pkg.github.com/download/@sudobility/components-rn/1.0.173/6c9242a02a1f3da6ae8ab9d21128f13c05fbddb8", { "peerDependencies": { "@react-native-clipboard/clipboard": ">=1.0.0", "@react-native-community/slider": "^4.5.1", "@react-native-segmented-control/segmented-control": ">=2.5.0", "@react-navigation/native": ">=7.0.0", "@react-navigation/native-stack": ">=7.0.0", "@react-navigation/stack": ">=7.0.0", "@sudobility/design": "^1.1.74", "@sudobility/types": "^1.11.3", "class-variance-authority": "^0.7.0", "clsx": "^2.0.0", "nativewind": ">=4.0.0", "react": "^18.0.0 || ^19.0.0", "react-native": ">=0.72.0", "react-native-gesture-handler": ">=2.0.0", "react-native-reanimated": ">=3.0.0", "react-native-safe-area-context": ">=4.0.0", "react-native-screens": ">=4.0.0", "react-native-svg": ">=13.0.0", "tailwind-merge": ">=2.0.0" } }, "sha512-BhkHRTayvuKuFTCB6lAWjTPmHE9lMWr4roCZsCJML3zUvlpTWwNyxdgOcaFzrWbLBrtUrlN/mX7P2l6SnpcIww=="],
 
     "@sudobility/design": ["@sudobility/design@1.1.74", "https://npm.pkg.github.com/download/@sudobility/design/1.1.74/d88d4cacd7f5edfbcc8b1cb7f36d2ca0507bb8a3", { "peerDependencies": { "clsx": ">=2.0.0", "tailwind-merge": ">=2.0.0" } }, "sha512-U+xV4mPJ09bm+PI7b89Aqamo1GcTRaPf2ieEKNRujlzuCgelvtlB09w1e0ryRL16+3VDymINtoqkND+KYB3xzA=="],
 
@@ -694,9 +694,9 @@
 
     "@sudobility/navigation": ["@sudobility/navigation@0.0.3", "https://npm.pkg.github.com/download/@sudobility/navigation/0.0.3/4a4bde1bea75495512ab294980390ae2b4a911e5", { "peerDependencies": { "zustand": ">=5.0.0" } }, "sha512-7XjaI0PDiKegvvTbB/HvkpgfZPHhnMTjcAFgXlLBbjjNMmde0B4otun+6rlh2xIHAEpPal/u72RC7oZ6Y7lt9g=="],
 
-    "@sudobility/screenwriter_client": ["@sudobility/screenwriter_client@0.1.37", "https://npm.pkg.github.com/download/@sudobility/screenwriter_client/0.1.37/41383da856416bac6a4b49b18366622545a51530", { "dependencies": { "@sudobility/screenwriter_types": "^0.1.34", "@sudobility/writing_core": "^0.1.13", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-n7yNq5udq18wbS5yt5pg/VdfTGBDl8tzxbIbizS69DtqPE9Cyu4PjhqJTqHE0IJRbyhhD76Us7UuSCPCQocXwg=="],
+    "@sudobility/screenwriter_client": ["@sudobility/screenwriter_client@0.1.39", "https://npm.pkg.github.com/download/@sudobility/screenwriter_client/0.1.39/75d3c8b5874926fd6d9f8fc200c0a01dd63a4662", { "dependencies": { "@sudobility/screenwriter_types": "^0.1.34", "@sudobility/writing_core": "^0.1.14", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-TTRWcjPeLkpPht75kjUEcVSv2fS0gsSojFCuWDOkRVRY1aM4V43BQ8f7LDUreihh2H3hi8aoUgQfLOSNwWqWLg=="],
 
-    "@sudobility/screenwriter_lib": ["@sudobility/screenwriter_lib@0.1.41", "https://npm.pkg.github.com/download/@sudobility/screenwriter_lib/0.1.41/f9b25532db22795c38d1a3cbfc23af9a118fe24c", { "dependencies": { "@sudobility/screenwriter_client": "^0.1.37", "@sudobility/screenwriter_types": "^0.1.34", "@sudobility/writing_core": "^0.1.13", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zustand": ">=5.0.0" } }, "sha512-l0HgsjYR01uB4jYKzsM6DoAZ4qKCVaSJGqKN3F+SJrCf5duGM8tMLeJvNz1B3LS5w3HKiPCnaF4Jj3pB8c62ZQ=="],
+    "@sudobility/screenwriter_lib": ["@sudobility/screenwriter_lib@0.1.43", "https://npm.pkg.github.com/download/@sudobility/screenwriter_lib/0.1.43/f358afe7261d094e081de94ea118bf6063ab8912", { "dependencies": { "@sudobility/screenwriter_client": "^0.1.39", "@sudobility/screenwriter_types": "^0.1.34", "@sudobility/writing_core": "^0.1.14", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zustand": ">=5.0.0" } }, "sha512-k/Kx785+X8CFyUAt7T+i+cv/KMSyzNOWJMtxFTm089c/o1urimcsYIhij1KTYnYSaeKbscFMdTNP/nH4jmOxWg=="],
 
     "@sudobility/screenwriter_types": ["@sudobility/screenwriter_types@0.1.34", "https://npm.pkg.github.com/download/@sudobility/screenwriter_types/0.1.34/b21fce05241a33cec2cf173b6f60b481506c6731", { "dependencies": { "@sudobility/types": "^1.11.3", "@sudobility/writing_core": "^0.1.13", "lib0": "0.2.117", "zod": "~4.6.5" } }, "sha512-aUFXeXhkNcUzLZVb1p9cDadCfHs/NV+2ArLM1WDGYwnZPtf9hXTb9CMZJqhHxfuRtemnu1lpJXIJKT98Js8BKQ=="],
 
@@ -704,15 +704,15 @@
 
     "@sudobility/types": ["@sudobility/types@1.11.3", "https://npm.pkg.github.com/download/@sudobility/types/1.11.3/b7f1501bb89ffdc505bf3114e8d65b55bf8bcee8", {}, "sha512-XswVTxAzl/44OKF45ZB6HN8gEDDsxSlHIjl0feed2JhKRrDtpToHApONa81D2g3s9y5rCyR8LVCjXI3HuBeGRQ=="],
 
-    "@sudobility/ui": ["@sudobility/ui@0.0.13", "https://npm.pkg.github.com/download/@sudobility/ui/0.0.13/ddd3ad7010911448f243eb427cf45dd1bad3e980", { "peerDependencies": { "@react-three/fiber": ">=8", "@shopify/react-native-skia": ">=1", "@sudobility/building_blocks": ">=0.0.407", "@sudobility/building_blocks_rn": ">=0.0.140", "@sudobility/components": "^5.3.90", "@sudobility/components-rn": "^1.0.171", "@sudobility/threejs_windows": "^0.1.1", "@sudobility/windows_canvas_rn": "^0.2.16", "react": ">=18", "react-native": ">=0.81", "react-native-webgpu": "0.30.0", "three": ">=0.170" } }, "sha512-gsYnP4rU3s/HI048B5dkwiHGeYQT3wS+GyCqXA5rKxYlwLbU+7GlhVO/jiPzlq9t8+wMlm3Xtlo2ezkpdaeHZQ=="],
+    "@sudobility/ui": ["@sudobility/ui@0.0.15", "https://npm.pkg.github.com/download/@sudobility/ui/0.0.15/5f465fb3a38cd00b2b60389be378fc0fd13c22e4", { "peerDependencies": { "@react-three/fiber": ">=8", "@shopify/react-native-skia": ">=1", "@sudobility/building_blocks": ">=0.0.408", "@sudobility/building_blocks_rn": ">=0.0.141", "@sudobility/components": "^5.3.92", "@sudobility/components-rn": "^1.0.173", "@sudobility/threejs_windows": "^0.1.1", "@sudobility/windows_canvas_rn": "^0.2.17", "react": ">=18", "react-native": ">=0.81", "react-native-webgpu": "0.30.0", "three": ">=0.170" } }, "sha512-F6RWCndjVxYtvhy5+KvgH7jjLNFUmP6TP3gxaPgn4pGk/XwApD9gD4GPjSd5zJ3FAvLjxhI0cKRByx3379gVXg=="],
 
     "@sudobility/windows_canvas_rn": ["@sudobility/windows_canvas_rn@0.2.16", "https://npm.pkg.github.com/download/@sudobility/windows_canvas_rn/0.2.16/a2859f3d71f6517ec1061c0b63a902511bd8fb52", { "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-native": ">=0.76.0" } }, "sha512-uct4T8Zc0ZxNFQsCAmHT+EGa133ehUxRggGgGpoBicCcwGry67z6Z5cRChE4TW8bUolIEhCARR+22az3sopaHg=="],
 
-    "@sudobility/writing_core": ["@sudobility/writing_core@0.1.13", "https://npm.pkg.github.com/download/@sudobility/writing_core/0.1.13/3455895e356b1e2a7911b999f83899b2f96a362c", { "dependencies": { "@noble/hashes": "~2.4.0", "harfbuzzjs": "1.6.1", "yjs": "~13.6.32", "zod": "~4.6.5" } }, "sha512-6cUDzdealiehnh7Gyfidz3pY9TkZ5JqxPRl7GfJBDmW5wEB2tHmPweUkJQVE020ipdMXJsE80wy7q3p+vU192w=="],
+    "@sudobility/writing_core": ["@sudobility/writing_core@0.1.14", "https://npm.pkg.github.com/download/@sudobility/writing_core/0.1.14/e8ec8c30f052a364816b7c5af9895245e6173dc8", { "dependencies": { "@noble/hashes": "~2.4.0", "harfbuzzjs": "1.6.1", "yjs": "~13.6.32", "zod": "~4.6.5" } }, "sha512-pwPLr3dDB2DQkIWWbxwPVWVcAzPb32DH9zCiEj1AjhB26FiFqb+tSCYwCa7qfWfR6UCT3cBSmhxuNl728GX8yQ=="],
 
-    "@sudobility/writing_formats": ["@sudobility/writing_formats@0.1.15", "https://npm.pkg.github.com/download/@sudobility/writing_formats/0.1.15/daf6dff65e1f74ae6d6b9a34d99c3fd32b19a817", { "dependencies": { "@sudobility/writing_core": "^0.1.13", "fast-xml-parser": "~5.11.1", "fflate": "~0.8.3" } }, "sha512-umSP90WeTTpAUwL5ii5nrGin5PdhL8R66cdd4O0rLWD/winiXQBDQye3vQrJ9mtbLxgFklEmV3AdN19I6w6Jbw=="],
+    "@sudobility/writing_formats": ["@sudobility/writing_formats@0.1.16", "https://npm.pkg.github.com/download/@sudobility/writing_formats/0.1.16/039fdfc52986648a7c0764873cbf6c915436c66d", { "dependencies": { "@sudobility/writing_core": "^0.1.14", "fast-xml-parser": "~5.11.1", "fflate": "~0.8.3" } }, "sha512-DP5goG0yWUOEWGy0K9XP8K823w122QGR0Nk8wTk7zhuxAAMpz/1vLHCHH4EptQC201ggUaw1y8g+MNNh2Es6Eg=="],
 
-    "@sudobility/writing_ui": ["@sudobility/writing_ui@0.1.29", "https://npm.pkg.github.com/download/@sudobility/writing_ui/0.1.29/4f7af317a01d2a79c769cf54c8b6add68fef9c6a", { "peerDependencies": { "@sudobility/types": "^1.11.3", "@sudobility/ui": ">=0.0.13", "@sudobility/writing_core": "^0.1.13", "@sudobility/writing_formats": "^0.1.15", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "react-native": ">=0.72.0" } }, "sha512-Y8k/tmncYbSyEAEVKFC2ElRLWLz1bD58TRBnuX0pUGL2YWh21oYpE0Y3j8QaZXxGXt60P/DbEchEpHdHhKEfIQ=="],
+    "@sudobility/writing_ui": ["@sudobility/writing_ui@0.1.30", "https://npm.pkg.github.com/download/@sudobility/writing_ui/0.1.30/922b00c17e2eac645e9563504c223a35bf849ae5", { "peerDependencies": { "@sudobility/types": "^1.11.3", "@sudobility/ui": ">=0.0.15", "@sudobility/writing_core": "^0.1.14", "@sudobility/writing_formats": "^0.1.16", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "react-native": ">=0.72.0" } }, "sha512-CBO0J0GKgjGOdtBdw0QmGSuhej0pcXnNziviftIp8lqUCgyI0LrBnNO2U3HQgeVg8EmzhH8uncYHC2vmx/PzuA=="],
 
     "@tanstack/query-core": ["@tanstack/query-core@5.104.5", "", {}, "sha512-Q94gI8Opd+CbdVNOdj8ZCyV8WqLYitrDq1t96Xc8WZT6lY0r5iRnJLXYDxMex7EEf2v+mXvn4FcjaBKSxXZQ9A=="],
 
